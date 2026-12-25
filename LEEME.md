@@ -6,7 +6,7 @@ Este proyecto ya trae Python, Django y la seguridad configurados. Tú eliges el 
 
 | Archivo | Qué haces ahí | Sesión |
 | --- | --- | --- |
-| `practicas` | Tus programas de Python | 3 a 17 |
+| `practicas` | Tus programas de Python y los ejemplos de clase | 3 a 17 |
 | `conexion.env` | Pegar los datos de tu base de datos | 19 |
 | `mi_clave.env` | Copiar tu contraseña para Postman (se crea solo) | 27 |
 | `api/models.py` | Definir tus datos | 24 |
