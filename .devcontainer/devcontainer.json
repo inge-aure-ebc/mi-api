@@ -28,7 +28,8 @@
           "mongo_migrations": true,
           "manage.py": true,
           "requirements.txt": true,
-          "conexion.env.ejemplo": true
+          "conexion.env.ejemplo": true,
+          ".clave_secreta.env": true
         }
       }
     },

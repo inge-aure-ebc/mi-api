@@ -8,6 +8,7 @@ Este proyecto ya trae Python, Django y la seguridad configurados. Tú eliges el 
 | --- | --- | --- |
 | `practicas` | Tus programas de Python | 3 a 17 |
 | `conexion.env` | Pegar los datos de tu base de datos | 19 |
+| `mi_clave.env` | Copiar tu contraseña para Postman (se crea solo) | 27 |
 | `api/models.py` | Definir tus datos | 24 |
 | `api/serializers.py` | Convertirlos a JSON | 24 |
 | `api/views.py` | Crear, leer, actualizar, borrar y filtrar | 25 |
@@ -27,9 +28,9 @@ Abre el archivo de la carpeta `practicas` y presiona el botón ▶ de arriba a l
 
 ## Usar Postman
 
-1. Abre la pestaña **PUERTOS**, haz clic derecho en el 8000 y elige **Visibilidad del puerto > Público**. Se repite cada vez que abres tu entorno.
-2. En Postman, importa `postman/mi_api.postman_collection.json`.
-3. En **Variables**, pega la dirección de tu API (sin `/api/` y sin diagonal al final) en `base_url`, y tu `ADMIN_CLAVE` de `conexion.env` en `clave`.
+1. Abre la pestaña **PUERTOS (Ports)**, haz clic derecho en el 8000 y elige **Visibilidad del puerto (Port Visibility) > Público (Public)**. Se repite cada vez que abres tu entorno.
+2. En Postman, entra a tu workspace e importa `postman/mi_api.postman_collection.json` con el icono de la flecha que entra en una caja. Cierra el panel **AI**: no lo usamos.
+3. En **Variables**, pega la dirección de tu API (sin `/api/` y sin diagonal al final) en `base_url`, y tu `ADMIN_CLAVE` de `mi_clave.env` en `clave`.
 4. Cambia `GRUPOS`, `ELEMENTOS`, `CAMPO` y `grupo` por los nombres de tu tema.
 
 ## Al terminar la clase
@@ -39,5 +40,5 @@ Abre el archivo de la carpeta `practicas` y presiona el botón ▶ de arriba a l
 
 ## Cuida tus datos
 
-- No compartas `conexion.env`: tiene tus contraseñas.
+- No compartas `conexion.env` ni `mi_clave.env`: tienen tus contraseñas. Ciérralos antes de tomar una captura.
 - Usa datos inventados. Mientras el puerto sea público, cualquiera con la dirección puede ver tu API.

@@ -5,10 +5,13 @@ import shutil
 import signal
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 ENV = BASE / 'conexion.env'
+CLAVE = BASE / 'mi_clave.env'
+SECRETA = BASE / '.clave_secreta.env'
 PID = Path('/tmp/mi_api.pid')
 os.chdir(BASE)
 
@@ -20,16 +23,15 @@ def aviso(titulo, *pasos):
     print()
 
 
-def preparar_archivo():
+def preparar_archivos():
+    from proyecto.conexion import leer
     if not ENV.exists():
         shutil.copy(BASE / 'conexion.env.ejemplo', ENV)
-    lineas = ENV.read_text(encoding='utf-8').splitlines()
-    for i, l in enumerate(lineas):
-        if l.strip() == 'ADMIN_CLAVE=':
-            lineas[i] = 'ADMIN_CLAVE=' + secrets.token_urlsafe(9)
-        if l.strip() == 'CLAVE_SECRETA=':
-            lineas[i] = 'CLAVE_SECRETA=' + secrets.token_urlsafe(48)
-    ENV.write_text('\n'.join(lineas) + '\n', encoding='utf-8')
+    if not leer().get('ADMIN_CLAVE'):
+        CLAVE.write_text('# Tu usuario y contraseña para Postman y para el panel. No los compartas.\n'
+                         f'ADMIN_USUARIO=admin\nADMIN_CLAVE={secrets.token_urlsafe(9)}\n', encoding='utf-8')
+    if not leer().get('CLAVE_SECRETA'):
+        SECRETA.write_text(f'CLAVE_SECRETA={secrets.token_urlsafe(48)}\n', encoding='utf-8')
 
 
 def probar_conexion():
@@ -43,10 +45,10 @@ def probar_conexion():
               '2. Pega la dirección de Atlas y escribe la contraseña.',
               '3. Presiona Ctrl + Shift + B (en Mac, Cmd + Shift + B).',
               '', 'Para las sesiones 3 a 18 puedes ignorar este mensaje.')
-        return False
+        return None
     if not datos['MONGODB_URI'].startswith(('mongodb+srv://', 'mongodb://')):
         aviso('La dirección de Atlas no está completa',
-              'Cópiala otra vez en Atlas: Connect > Drivers.',
+              'Cópiala otra vez en Atlas: Clusters > Connect > Drivers and Client Libraries.',
               'Debe empezar con mongodb+srv:// y va en un solo renglón.')
         return False
     if '<' in datos['MONGODB_URI'] and not datos.get('MONGODB_PASSWORD'):
@@ -58,14 +60,17 @@ def probar_conexion():
     except OperationFailure:
         aviso('El usuario o la contraseña no coinciden',
               'Es la contraseña del usuario de la base de datos, no la de tu correo.',
-              'En Atlas: Database Access > Edit > Edit Password.')
+              'Si no la guardaste, crea otra en Atlas:',
+              'Database Users > Edit > Edit Password > Update User.',
+              'Si la acabas de cambiar, espera un minuto y vuelve a intentar.')
     except (InvalidURI, ConfigurationError, ValueError):
         aviso('La dirección de Atlas no está completa',
-              'Cópiala otra vez en Atlas: Connect > Drivers.',
+              'Cópiala otra vez en Atlas: Clusters > Connect > Drivers and Client Libraries.',
               'Debe empezar con mongodb+srv:// y va en un solo renglón.')
     except PyMongoError:
         aviso('No se pudo llegar a tu base de datos',
-              'En Atlas: Network Access > Add IP Address > Allow Access from Anywhere.',
+              'En Atlas: IP Access List > Add IP Address, escribe 0.0.0.0/0 y confirma.',
+              'Debe decir Active.',
               'Espera un minuto y vuelve a intentar.')
     return False
 
@@ -102,9 +107,10 @@ def apagar_anterior():
 
 
 def main():
-    preparar_archivo()
-    if not probar_conexion():
-        return 1
+    preparar_archivos()
+    conexion = probar_conexion()
+    if not conexion:
+        return 0 if conexion is None else 1  # Sin datos todavía no es un error
     print('Conexión con MongoDB: lista. Aplicando tus cambios...')
     if not revisar(*django('makemigrations', 'api', '--noinput')) or not revisar(*django('migrate', '--noinput')):
         return 1
@@ -115,15 +121,17 @@ def main():
     nombre = os.environ.get('CODESPACE_NAME')
     dominio = os.environ.get('GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN', 'app.github.dev')
     url = f'https://{nombre}-8000.{dominio}' if nombre else 'http://localhost:8000'
-    from proyecto.conexion import leer
-    d = leer()
-    aviso('Tu API está encendida',
-          f'Tu API:    {url}/api/', f'Tu panel:  {url}/admin/',
-          f"Usuario:   {d.get('ADMIN_USUARIO')}   Contraseña: {d.get('ADMIN_CLAVE')}",
-          '', 'Para usar Postman: pestaña PUERTOS > clic derecho en 8000 >',
-          'Visibilidad del puerto > Público. Se repite cada vez que abres tu entorno.')
     p = subprocess.Popen([sys.executable, 'manage.py', 'runserver', '--insecure', '0.0.0.0:8000'], start_new_session=True)
     PID.write_text(str(p.pid))
+    time.sleep(3)  # Para que este recuadro quede al final y a la vista
+    if p.poll() is not None:
+        aviso('La API no se pudo encender', 'Lee el último renglón de arriba, cópialo y pégalo en Claude.')
+        return 1
+    aviso('Tu API está encendida',
+          f'Tu API:    {url}/api/', f'Tu panel:  {url}/admin/',
+          'Tu usuario y contraseña están en el archivo mi_clave.env.',
+          '', 'Para usar Postman: pestaña PUERTOS (Ports) > clic derecho en 8000 >',
+          'Visibilidad del puerto (Port Visibility) > Público (Public). Se repite cada vez que abres tu entorno.')
     try:
         p.wait()
     except KeyboardInterrupt:

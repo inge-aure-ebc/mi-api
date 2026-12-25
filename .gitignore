@@ -1,3 +1,5 @@
 conexion.env
+mi_clave.env
+.clave_secreta.env
 __pycache__/
 *.pyc

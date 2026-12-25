@@ -5,7 +5,7 @@ from proyecto.conexion import leer
 
 
 class Command(BaseCommand):
-    help = 'Crea o actualiza el administrador con los datos de conexion.env'
+    help = 'Crea o actualiza el administrador con los datos de mi_clave.env'
 
     def handle(self, *args, **options):
         datos = leer()
