@@ -31,7 +31,8 @@ Abre el archivo de la carpeta `practicas` y presiona el botón ▶ de arriba a l
 1. Abre la pestaña **PUERTOS (Ports)**, haz clic derecho en el 8000 y elige **Visibilidad del puerto (Port Visibility) > Público (Public)**. Se repite cada vez que abres tu entorno.
 2. En Postman, entra a tu workspace e importa `postman/mi_api.postman_collection.json` con el icono de la flecha que entra en una caja. Cierra el panel **AI**: no lo usamos.
 3. En **Variables**, pega la dirección de tu API (sin `/api/` y sin diagonal al final) en `base_url`, y tu `ADMIN_CLAVE` de `mi_clave.env` en `clave`.
-4. Cambia `GRUPOS`, `ELEMENTOS`, `CAMPO` y `grupo` por los nombres de tu tema.
+4. Ahí mismo escribe los nombres de tu tema. Ejemplo: `grupos` = `origenes`, `elementos` = `cafes`, `grupo` = `origen`, `campo` = `tostado`, `valor` = `medio`. Guarda con **Ctrl + S**.
+5. En las solicitudes 2, 3 y 7, abre **Body** y escribe los datos de tu tema.
 
 ## Al terminar la clase
 

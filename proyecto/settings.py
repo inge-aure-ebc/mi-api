@@ -1,4 +1,4 @@
-"""Configuración del proyecto. Ya está lista: no necesitas cambiar este archivo.
+"""Configuración del proyecto. Ya está lista: solo cambiarás una línea en la sesión 28.
 
 Tus datos de conexión van en conexion.env y tu API, en la carpeta api.
 """
@@ -63,6 +63,7 @@ DATABASES = {
         'OPTIONS': {'serverSelectionTimeoutMS': 10000},
     }
 }
+SILENCED_SYSTEM_CHECKS = ['urls.W001']
 DEFAULT_AUTO_FIELD = 'django_mongodb_backend.fields.ObjectIdAutoField'
 MIGRATION_MODULES = {
     'admin': 'mongo_migrations.admin',

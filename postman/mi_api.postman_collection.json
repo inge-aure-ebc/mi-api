@@ -1,498 +1,518 @@
 {
- "info": {
-  "name": "Mi API",
-  "_postman_id": "05bbeb85-e1f5-5019-8227-8d731c0cce8a",
-  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
- },
- "item": [
-  {
-   "name": "1. Pedir token",
-   "request": {
-    "method": "POST",
-    "header": [],
-    "url": {
-     "raw": "{{base_url}}/api/token/",
-     "host": [
-      "{{base_url}}"
-     ],
-     "path": [
-      "api",
-      "token",
-      ""
-     ]
-    },
-    "body": {
-     "mode": "raw",
-     "raw": "{\n  \"username\": \"{{usuario}}\",\n  \"password\": \"{{clave}}\"\n}",
-     "options": {
-      "raw": {
-       "language": "json"
-      }
-     }
-    },
-    "auth": {
-     "type": "noauth"
-    }
-   },
-   "response": [],
-   "event": [
+  "info": {
+    "name": "Mi API",
+    "_postman_id": "05bbeb85-e1f5-5019-8227-8d731c0cce8a",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
     {
-     "listen": "test",
-     "script": {
-      "type": "text/javascript",
-      "exec": [
-       "pm.test('Código esperado: 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
-       "if (pm.response.code === 200) { pm.collectionVariables.set('token', pm.response.json().access); pm.collectionVariables.set('refresh', pm.response.json().refresh); }"
+      "name": "1. Pedir token",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/token/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{usuario}}\",\n  \"password\": \"{{clave}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código esperado: 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+              "if (pm.response.code === 200) { pm.collectionVariables.set('token', pm.response.json().access); pm.collectionVariables.set('refresh', pm.response.json().refresh); }"
+            ]
+          }
+        }
       ]
-     }
-    }
-   ]
-  },
-  {
-   "name": "2. Crear en GRUPOS",
-   "request": {
-    "method": "POST",
-    "header": [],
-    "url": {
-     "raw": "{{base_url}}/api/GRUPOS/",
-     "host": [
-      "{{base_url}}"
-     ],
-     "path": [
-      "api",
-      "GRUPOS",
-      ""
-     ]
     },
-    "body": {
-     "mode": "raw",
-     "raw": "{\n  \"nombre\": \"Escribe aquí los datos de tu grupo\"\n}",
-     "options": {
-      "raw": {
-       "language": "json"
-      }
-     }
-    },
-    "auth": {
-     "type": "bearer",
-     "bearer": [
-      {
-       "key": "token",
-       "value": "{{token}}",
-       "type": "string"
-      }
-     ]
-    }
-   },
-   "response": [],
-   "event": [
     {
-     "listen": "test",
-     "script": {
-      "type": "text/javascript",
-      "exec": [
-       "pm.test('Código esperado: 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
-       "if (pm.response.code < 300) pm.collectionVariables.set('grupo_id', pm.response.json().id);"
+      "name": "2. Crear en mi grupo",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/{{grupos}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "{{grupos}}",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Escribe aquí los datos de tu grupo\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código esperado: 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+              "if (pm.response.code < 300) pm.collectionVariables.set('grupo_id', pm.response.json().id);"
+            ]
+          }
+        }
       ]
-     }
-    }
-   ]
-  },
-  {
-   "name": "3. Crear en ELEMENTOS",
-   "request": {
-    "method": "POST",
-    "header": [],
-    "url": {
-     "raw": "{{base_url}}/api/ELEMENTOS/",
-     "host": [
-      "{{base_url}}"
-     ],
-     "path": [
-      "api",
-      "ELEMENTOS",
-      ""
-     ]
     },
-    "body": {
-     "mode": "raw",
-     "raw": "{\n  \"nombre\": \"Escribe aquí los datos de tu elemento\",\n  \"grupo_id\": \"{{grupo_id}}\"\n}",
-     "options": {
-      "raw": {
-       "language": "json"
-      }
-     }
-    },
-    "auth": {
-     "type": "bearer",
-     "bearer": [
-      {
-       "key": "token",
-       "value": "{{token}}",
-       "type": "string"
-      }
-     ]
-    }
-   },
-   "response": [],
-   "event": [
     {
-     "listen": "test",
-     "script": {
-      "type": "text/javascript",
-      "exec": [
-       "pm.test('Código esperado: 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
-       "if (pm.response.code < 300) pm.collectionVariables.set('elemento_id', pm.response.json().id);"
+      "name": "3. Crear en mi elemento",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/{{elementos}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "{{elementos}}",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Escribe aquí los datos de tu elemento\",\n  \"{{grupo}}_id\": \"{{grupo_id}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código esperado: 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+              "if (pm.response.code < 300) pm.collectionVariables.set('elemento_id', pm.response.json().id);"
+            ]
+          }
+        }
       ]
-     }
-    }
-   ]
-  },
-  {
-   "name": "4. Consultar todo en ELEMENTOS",
-   "request": {
-    "method": "GET",
-    "header": [],
-    "url": {
-     "raw": "{{base_url}}/api/ELEMENTOS/",
-     "host": [
-      "{{base_url}}"
-     ],
-     "path": [
-      "api",
-      "ELEMENTOS",
-      ""
-     ]
     },
-    "auth": {
-     "type": "noauth"
-    }
-   },
-   "response": [],
-   "event": [
     {
-     "listen": "test",
-     "script": {
-      "type": "text/javascript",
-      "exec": [
-       "pm.test('Código esperado: 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+      "name": "4. Consultar todo en mi elemento",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/{{elementos}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "{{elementos}}",
+            ""
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código esperado: 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+            ]
+          }
+        }
       ]
-     }
-    }
-   ]
-  },
-  {
-   "name": "5. Consultar uno en ELEMENTOS",
-   "request": {
-    "method": "GET",
-    "header": [],
-    "url": {
-     "raw": "{{base_url}}/api/ELEMENTOS/{{elemento_id}}/",
-     "host": [
-      "{{base_url}}"
-     ],
-     "path": [
-      "api",
-      "ELEMENTOS",
-      "{{elemento_id}}",
-      ""
-     ]
     },
-    "auth": {
-     "type": "noauth"
-    }
-   },
-   "response": [],
-   "event": [
     {
-     "listen": "test",
-     "script": {
-      "type": "text/javascript",
-      "exec": [
-       "pm.test('Código esperado: 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+      "name": "5. Consultar uno en mi elemento",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/{{elementos}}/{{elemento_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "{{elementos}}",
+            "{{elemento_id}}",
+            ""
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código esperado: 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+            ]
+          }
+        }
       ]
-     }
-    }
-   ]
-  },
-  {
-   "name": "6. Filtrar por CAMPO",
-   "request": {
-    "method": "GET",
-    "header": [],
-    "url": {
-     "raw": "{{base_url}}/api/ELEMENTOS/CAMPO?CAMPO=VALOR",
-     "host": [
-      "{{base_url}}"
-     ],
-     "path": [
-      "api",
-      "ELEMENTOS",
-      "CAMPO"
-     ],
-     "query": [
-      {
-       "key": "CAMPO",
-       "value": "VALOR"
-      }
-     ]
     },
-    "auth": {
-     "type": "noauth"
-    }
-   },
-   "response": [],
-   "event": [
     {
-     "listen": "test",
-     "script": {
-      "type": "text/javascript",
-      "exec": [
-       "pm.test('Código esperado: 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+      "name": "6. Filtrar por mi campo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/{{elementos}}/{{campo}}?{{campo}}={{valor}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "{{elementos}}",
+            "{{campo}}"
+          ],
+          "query": [
+            {
+              "key": "{{campo}}",
+              "value": "{{valor}}"
+            }
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código esperado: 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+            ]
+          }
+        }
       ]
-     }
-    }
-   ]
-  },
-  {
-   "name": "7. Actualizar en ELEMENTOS",
-   "request": {
-    "method": "PUT",
-    "header": [],
-    "url": {
-     "raw": "{{base_url}}/api/ELEMENTOS/{{elemento_id}}/",
-     "host": [
-      "{{base_url}}"
-     ],
-     "path": [
-      "api",
-      "ELEMENTOS",
-      "{{elemento_id}}",
-      ""
-     ]
     },
-    "body": {
-     "mode": "raw",
-     "raw": "{\n  \"nombre\": \"Escribe aquí el dato nuevo\",\n  \"grupo_id\": \"{{grupo_id}}\"\n}",
-     "options": {
-      "raw": {
-       "language": "json"
-      }
-     }
-    },
-    "auth": {
-     "type": "bearer",
-     "bearer": [
-      {
-       "key": "token",
-       "value": "{{token}}",
-       "type": "string"
-      }
-     ]
-    }
-   },
-   "response": [],
-   "event": [
     {
-     "listen": "test",
-     "script": {
-      "type": "text/javascript",
-      "exec": [
-       "pm.test('Código esperado: 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+      "name": "7. Actualizar en mi elemento",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/{{elementos}}/{{elemento_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "{{elementos}}",
+            "{{elemento_id}}",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Escribe aquí el dato nuevo\",\n  \"{{grupo}}_id\": \"{{grupo_id}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código esperado: 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+            ]
+          }
+        }
       ]
-     }
-    }
-   ]
-  },
-  {
-   "name": "8. Crear sin token (debe rechazarlo)",
-   "request": {
-    "method": "POST",
-    "header": [],
-    "url": {
-     "raw": "{{base_url}}/api/GRUPOS/",
-     "host": [
-      "{{base_url}}"
-     ],
-     "path": [
-      "api",
-      "GRUPOS",
-      ""
-     ]
     },
-    "body": {
-     "mode": "raw",
-     "raw": "{\n  \"nombre\": \"Escribe aquí los datos de tu grupo\"\n}",
-     "options": {
-      "raw": {
-       "language": "json"
-      }
-     }
-    },
-    "auth": {
-     "type": "noauth"
-    }
-   },
-   "response": [],
-   "event": [
     {
-     "listen": "test",
-     "script": {
-      "type": "text/javascript",
-      "exec": [
-       "pm.test('Código esperado: 401', () => pm.expect(pm.response.code).to.be.oneOf([401]));"
+      "name": "8. Crear sin token (debe rechazarlo)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/{{grupos}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "{{grupos}}",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Escribe aquí los datos de tu grupo\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código esperado: 401', () => pm.expect(pm.response.code).to.be.oneOf([401]));"
+            ]
+          }
+        }
       ]
-     }
-    }
-   ]
-  },
-  {
-   "name": "9. Renovar token",
-   "request": {
-    "method": "POST",
-    "header": [],
-    "url": {
-     "raw": "{{base_url}}/api/token/refresh/",
-     "host": [
-      "{{base_url}}"
-     ],
-     "path": [
-      "api",
-      "token",
-      "refresh",
-      ""
-     ]
     },
-    "body": {
-     "mode": "raw",
-     "raw": "{\n  \"refresh\": \"{{refresh}}\"\n}",
-     "options": {
-      "raw": {
-       "language": "json"
-      }
-     }
-    },
-    "auth": {
-     "type": "noauth"
-    }
-   },
-   "response": [],
-   "event": [
     {
-     "listen": "test",
-     "script": {
-      "type": "text/javascript",
-      "exec": [
-       "pm.test('Código esperado: 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
-       "if (pm.response.code < 300) pm.collectionVariables.set('token', pm.response.json().access);"
+      "name": "9. Renovar token",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/token/refresh/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token",
+            "refresh",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh\": \"{{refresh}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código esperado: 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+              "if (pm.response.code < 300) pm.collectionVariables.set('token', pm.response.json().access);"
+            ]
+          }
+        }
       ]
-     }
-    }
-   ]
-  },
-  {
-   "name": "10. Ruta que no existe (error 404)",
-   "request": {
-    "method": "GET",
-    "header": [],
-    "url": {
-     "raw": "{{base_url}}/api/no-existe/",
-     "host": [
-      "{{base_url}}"
-     ],
-     "path": [
-      "api",
-      "no-existe",
-      ""
-     ]
     },
-    "auth": {
-     "type": "noauth"
-    }
-   },
-   "response": [],
-   "event": [
     {
-     "listen": "test",
-     "script": {
-      "type": "text/javascript",
-      "exec": [
-       "pm.test('Código esperado: 404', () => pm.expect(pm.response.code).to.be.oneOf([404]));"
+      "name": "10. Ruta que no existe (error 404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/no-existe/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "no-existe",
+            ""
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código esperado: 404', () => pm.expect(pm.response.code).to.be.oneOf([404]));"
+            ]
+          }
+        }
       ]
-     }
-    }
-   ]
-  },
-  {
-   "name": "11. Borrar en ELEMENTOS",
-   "request": {
-    "method": "DELETE",
-    "header": [],
-    "url": {
-     "raw": "{{base_url}}/api/ELEMENTOS/{{elemento_id}}/",
-     "host": [
-      "{{base_url}}"
-     ],
-     "path": [
-      "api",
-      "ELEMENTOS",
-      "{{elemento_id}}",
-      ""
-     ]
     },
-    "auth": {
-     "type": "bearer",
-     "bearer": [
-      {
-       "key": "token",
-       "value": "{{token}}",
-       "type": "string"
-      }
-     ]
-    }
-   },
-   "response": [],
-   "event": [
     {
-     "listen": "test",
-     "script": {
-      "type": "text/javascript",
-      "exec": [
-       "pm.test('Código esperado: 204', () => pm.expect(pm.response.code).to.be.oneOf([204]));"
+      "name": "11. Borrar en mi elemento",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/{{elementos}}/{{elemento_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "{{elementos}}",
+            "{{elemento_id}}",
+            ""
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código esperado: 204', () => pm.expect(pm.response.code).to.be.oneOf([204]));"
+            ]
+          }
+        }
       ]
-     }
     }
-   ]
-  }
- ],
- "variable": [
-  {
-   "key": "base_url",
-   "value": "PEGA AQUI LA DIRECCION, SIN / AL FINAL"
-  },
-  {
-   "key": "usuario",
-   "value": "admin"
-  },
-  {
-   "key": "clave",
-   "value": "PEGA AQUI TU ADMIN_CLAVE"
-  },
-  {
-   "key": "token",
-   "value": ""
-  },
-  {
-   "key": "refresh",
-   "value": ""
-  },
-  {
-   "key": "grupo_id",
-   "value": ""
-  },
-  {
-   "key": "elemento_id",
-   "value": ""
-  }
- ]
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "PEGA AQUI LA DIRECCION, SIN / AL FINAL"
+    },
+    {
+      "key": "usuario",
+      "value": "admin"
+    },
+    {
+      "key": "clave",
+      "value": "PEGA AQUI TU ADMIN_CLAVE"
+    },
+    {
+      "key": "grupos",
+      "value": "PLURAL DE TU GRUPO, COMO EN LA RUTA"
+    },
+    {
+      "key": "elementos",
+      "value": "PLURAL DE TU ELEMENTO, COMO EN LA RUTA"
+    },
+    {
+      "key": "grupo",
+      "value": "TU GRUPO EN SINGULAR"
+    },
+    {
+      "key": "campo",
+      "value": "CAMPO DEL FILTRO"
+    },
+    {
+      "key": "valor",
+      "value": "DATO QUE BUSCAS"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "refresh",
+      "value": ""
+    },
+    {
+      "key": "grupo_id",
+      "value": ""
+    },
+    {
+      "key": "elemento_id",
+      "value": ""
+    }
+  ]
 }

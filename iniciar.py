@@ -89,10 +89,11 @@ def revisar(codigo, salida):
               "   color = models.CharField(max_length=50, default='')",
               '   cantidad = models.IntegerField(default=0)')
         return False
-    propias = [l for l in salida.splitlines() if str(BASE / 'api') in l]
+    ultima = salida.splitlines()[-1] if salida else ''
+    propias = [l for l in salida.splitlines() if str(BASE / 'api') in l and 'management' not in l and l != ultima]
     aviso('Hay un error en tu código',
           *( [propias[-1].strip().replace(str(BASE) + '/', '')] if propias else []),
-          salida.splitlines()[-1][:300] if salida else '',
+          ultima.replace(str(BASE) + '/', '')[:300],
           '', 'Copia estos renglones y pégalos en Claude con el prompt 5 de PROMPTS.md.')
     return False
 
@@ -115,7 +116,7 @@ def main():
     if not revisar(*django('makemigrations', 'api', '--noinput')) or not revisar(*django('migrate', '--noinput')):
         return 1
     revisar(*django('crear_admin'))
-    if not revisar(*django('check')):
+    if not revisar(*django('revisar')):
         return 1
     apagar_anterior()
     nombre = os.environ.get('CODESPACE_NAME')
