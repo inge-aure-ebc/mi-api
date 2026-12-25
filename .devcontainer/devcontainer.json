@@ -1,0 +1,41 @@
+{
+  "name": "Mi API",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "hostRequirements": {
+    "cpus": 2
+  },
+  "postCreateCommand": "pip install --user -r requirements.txt",
+  "postAttachCommand": "python iniciar.py",
+  "forwardPorts": [
+    8000
+  ],
+  "portsAttributes": {
+    "8000": {
+      "label": "Mi API",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "MS-CEINTL.vscode-language-pack-es"
+      ],
+      "settings": {
+        "files.autoSave": "afterDelay",
+        "files.exclude": {
+          "**/__pycache__": true,
+          "mongo_migrations": true,
+          "manage.py": true,
+          "requirements.txt": true,
+          "conexion.env.ejemplo": true
+        }
+      }
+    },
+    "codespaces": {
+      "openFiles": [
+        "LEEME.md"
+      ]
+    }
+  }
+}

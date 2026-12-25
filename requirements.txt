@@ -1,0 +1,4 @@
+django==5.2.*
+django-mongodb-backend==5.2.*
+djangorestframework==3.18.*
+djangorestframework-simplejwt==5.5.*
